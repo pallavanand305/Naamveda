@@ -1,169 +1,79 @@
-# 🕉️ Naamveda - AI-Powered Indian Baby Naming Platform
+﻿# Naamveda
 
-[![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![Next.js](https://img.shields.io/badge/next.js-14-black.svg)](https://nextjs.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)](https://fastapi.tiangolo.com/)
+A full-stack web app for an AI-assisted Indian baby naming platform, with a FastAPI backend and a frontend directory.
 
-Naamveda is an AI-powered platform that generates spiritually meaningful Indian baby names using numerology, Nakshatra/Rashi, and Sanskrit meanings. Combining ancient Vedic wisdom with modern AI technology.
+## What it does
 
-## ✨ Features
+- **Backend (FastAPI)** provides a versioned API under `/api/v1` and includes:
+  - health/root endpoints (`/`, `/health`)
+  - CORS configuration via settings
+  - request timing/logging middleware
+  - global exception handler
+- Backend dependencies indicate support for auth (JWT/passlib), database access (SQLAlchemy), OpenAI integration, Razorpay payments, and PDF generation.
+- Frontend and backend are organized as separate folders; deployment/config files for Render/Docker are included.
 
-- 🤖 **AI-Powered Generation** - GPT-4 powered personalized name suggestions
-- 🔢 **Numerology Engine** - Chaldean system calculations for auspicious names
-- ⭐ **Vedic Astrology** - Nakshatra and Rashi compatibility
-- 📜 **Sanskrit Meanings** - Deep cultural and spiritual significance
-- 📄 **PDF Reports** - Beautiful downloadable reports with detailed analysis
-- 💳 **Secure Payments** - Razorpay integration for seamless transactions
-- 📱 **Responsive Design** - Beautiful UI optimized for all devices
+## Tech stack
 
-## 🛠️ Tech Stack
+- Backend: Python, FastAPI, Uvicorn, Pydantic
+- DB/Auth/Utils: SQLAlchemy, python-jose, passlib, bcrypt, loguru
+- Integrations/libraries: OpenAI SDK, Razorpay, ReportLab
+- Frontend: separate `frontend/` app (see that folder for its stack)
+- Deployment: Docker Compose / Render config files (`docker-compose.yml`, `render.yaml`)
 
-**Frontend:**
-- Next.js 14 (React)
-- TypeScript
-- Tailwind CSS
-- Vercel (Deployment)
+## Project layout
 
-**Backend:**
-- FastAPI (Python)
-- PostgreSQL
-- OpenAI GPT-4
-- Razorpay
-- Railway (Deployment)
+- `backend/` – FastAPI backend (`backend/app/main.py`, API routes, core config)
+- `frontend/` – frontend application
+- `docker-compose.yml` – local compose setup
+- `render.yaml` and deployment docs (`*.md`, `*.txt`) – deployment notes/config
 
-## 📁 Project Structure
-
-```
-naamveda-mvp/
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/endpoints/    # API routes
-│   │   ├── core/                # Configuration & database
-│   │   └── services/            # Business logic
-│   ├── requirements.txt
-│   └── Dockerfile
-├── frontend/
-│   ├── app/                     # Next.js pages
-│   ├── components/              # React components
-│   └── package.json
-└── docker-compose.yml
-```
-
-## 🚀 Quick Start
+## Setup
 
 ### Prerequisites
-- Python 3.9+
-- Node.js 18+
-- PostgreSQL (or SQLite for local development)
 
-### Backend Setup
+- Python 3.x
+- Node.js + npm (for the frontend, if running it locally)
+
+### Backend setup
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env
-# Configure your .env file
-uvicorn app.main:app --reload --port 6005
 ```
 
-### Frontend Setup
+Configure backend environment variables as required by `app.core.config` (and deployment docs in repo).
+
+Run backend:
 
 ```bash
-cd frontend
-npm install
-cp .env.example .env.local
-# Configure your .env.local file
-npm run dev
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### Access the Application
+### Frontend setup
 
-- **Frontend:** http://localhost:3000
-- **Backend API:** http://localhost:6005
-- **API Documentation:** http://localhost:6005/docs
+See `frontend/` for its exact install/run commands.
 
-## 🔧 Environment Variables
+## Run with Docker Compose
 
-### Backend (.env)
-
-```env
-DATABASE_URL=postgresql://user:pass@localhost/naamveda
-SECRET_KEY=your-secret-key-here
-OPENAI_API_KEY=sk-your-openai-key
-RAZORPAY_KEY_ID=rzp_test_your_key
-RAZORPAY_KEY_SECRET=your_razorpay_secret
-ALLOWED_ORIGINS=http://localhost:3000
-```
-
-### Frontend (.env.local)
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:6005
-NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_your_key
-```
-
-## 📚 API Documentation
-
-### Main Endpoints
-
-- `POST /api/v1/names/generate` - Generate personalized baby names
-- `POST /api/v1/payments/create-order` - Create payment order
-- `GET /api/v1/reports/download/{report_id}` - Download PDF report
-- `POST /api/v1/auth/register` - User registration
-- `POST /api/v1/auth/login` - User login
-
-**Interactive API Docs:** http://localhost:6005/docs
-
-## 🐳 Docker Deployment
+From the repository root:
 
 ```bash
-docker-compose up -d
+docker compose up --build
 ```
 
-## 📦 Production Deployment
+## Usage example
 
-See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for detailed deployment instructions.
+Check backend health:
 
-**Recommended Stack:**
-- Frontend: Vercel (Free)
-- Backend: Railway (Free tier available)
-- Database: Railway PostgreSQL
+```bash
+curl http://localhost:8000/health
+```
 
-## 🗺️ Roadmap
+Open API docs:
 
-- [x] MVP with core features
-- [x] Numerology engine
-- [x] AI name generation
-- [x] Payment integration
-- [ ] Production deployment
-- [ ] Custom domain
-- [ ] WhatsApp delivery
-- [ ] Email notifications
-- [ ] Mobile apps (iOS/Android)
-- [ ] Multi-language support
-
-## 💰 Pricing
-
-- **Free Preview:** 3 name suggestions
-- **Premium Report:** ₹299 - Full report with 10 personalized names, meanings, and numerology analysis
-
-## 🤝 Contributing
-
-This is a proprietary project. For collaboration inquiries, please contact the developer.
-
-## 📄 License
-
-Proprietary - All rights reserved
-
-## 📞 Contact
-
-**Developer:** Pallav Anand  
-**Location:** Noida, India  
-**GitHub:** [@pallavanand305](https://github.com/pallavanand305)
-
----
-
-**Built with ❤️ in India** 🇮🇳
+```text
+http://localhost:8000/docs
+```
